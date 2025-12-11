@@ -14,7 +14,7 @@ Huggingface model: https://huggingface.co/baonn/epic
 conda create -n epic_quick python=3.10
 conda activate epic_quick
 git clone https://github.com/nguyenngocbaocmt02/epic.git
-cd epic
+cd EPIC
 pip install -e .
 ```
 
@@ -30,30 +30,31 @@ python quick_start.py
 ### Environment setup
 
 ```
-curl -LsSf https://astral.sh/uv/install.sh | sh
+git clone https://github.com/nguyenngocbaocmt02/epic.git
+cd EPIC
 conda env create -n environment.yml
 conda activate epic
-uv pip install flash-attn --no-build-isolation
-uv pip install  "fschat[model_worker,webui]"
-uv pip install -U pydantic
-cd openr/envs/MATH/latex2sympy
+pip install flash-attn --no-build-isolation
+pip install  "fschat[model_worker,webui]"
+pip install -U pydantic
+cd epic/openr/envs/MATH/latex2sympy
 pip install -e .
 cd -
 ```
 
 Only install if you have `cuda_13.0`.
 ```
-uv pip install flashinfer-python
-uv pip uninstall pynvml
+pip install flashinfer-python
+pip uninstall pynvml
 ``` 
 
 ### Generate OpenR data
 
 1. Start LLM services
    ```
-   cd openr
-   export PYTHONPATH="$(pwd)"
-   sh epic/openr/reason/llm_service/create_service_qwen2.5_math_hf.sh
+   cd epic/openr
+   export PYTHONPATH=$(pwd)
+   sh reason/llm_service/create_service_qwen2.5_math_hf.sh
    ```
 2. Create training data.
    ```
