@@ -1,0 +1,37 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+
+# Packaging
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments / tooling caches
+.venv
+epic/.venv
+.cache/
+epic/.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.python-version
+.env
+
+# Editors / OS junk
+.DS_Store
+.idea/
+.vscode/
+
+# Logs, checkpoints, large run outputs
+*.log
+epic/log/
+epic/results/
+epic/datasets/
+epic/openr/logs_fastchat/
+epic/openr/eval/
+epic/output/
+epic/.router_dataset_cache/
